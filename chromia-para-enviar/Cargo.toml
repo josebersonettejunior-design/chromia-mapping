@@ -1,0 +1,25 @@
+[package]
+name = "chromia"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+description = "Global Chrome Mapping: PS2-style chrome lit by hybrid voxel global illumination (clipmap + sparse voxel octree), in pure Rust on the CPU."
+license = "MIT"
+readme = "README.md"
+keywords = ["chrome", "matcap", "voxel", "global-illumination", "retro"]
+categories = ["graphics", "rendering", "game-development"]
+exclude = ["docs/", ".github/"]
+
+# The library has no dependencies. These are only for the demo window.
+[dev-dependencies]
+# Newer versions need dlltool.exe, which the Windows GNU toolchain lacks.
+softbuffer = "=0.4.6"
+winit = "0.30"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# Keeps the tests fast enough to be useful.
+[profile.test]
+opt-level = 2
